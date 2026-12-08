@@ -1,6 +1,6 @@
 # idempotent-webhooks — webhooks de pagamento da loja_01
 
-[![CI](https://github.com/loja01/idempotent-webhooks/actions/workflows/ci.yml/badge.svg)](https://github.com/loja01/idempotent-webhooks/actions/workflows/ci.yml)
+[![CI](https://github.com/MarianaDuartePenha/idempotent-webhooks/actions/workflows/ci.yml/badge.svg)](https://github.com/MarianaDuartePenha/idempotent-webhooks/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
