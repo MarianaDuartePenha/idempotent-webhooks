@@ -152,9 +152,7 @@ def _parse_iso(value: str, field: str) -> datetime:
     try:
         parsed = datetime.fromisoformat(value)
     except ValueError as exc:
-        raise HTTPException(
-            status_code=422, detail=f"{field} invalido"
-        ) from exc
+        raise HTTPException(status_code=422, detail=f"{field} invalido") from exc
     if parsed.tzinfo is None:
         raise HTTPException(status_code=422, detail=f"{field} sem timezone")
     return parsed
@@ -309,9 +307,7 @@ def create_app(
             )
         expected = settings.admin_api_key.get_secret_value()
         if not hmac.compare_digest(expected, api_key):
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN, detail="credencial invalida"
-            )
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="credencial invalida")
 
     @app.post("/admin/reconcile", response_model=ReconciliationResponse)
     def run_reconciliation(
@@ -322,9 +318,7 @@ def create_app(
         _require_admin(x_api_key)
         end = _parse_iso(period_end, "period_end") if period_end else clock.now()
         start = (
-            _parse_iso(period_start, "period_start")
-            if period_start
-            else end - timedelta(hours=24)
+            _parse_iso(period_start, "period_start") if period_start else end - timedelta(hours=24)
         )
         if start > end:
             raise HTTPException(

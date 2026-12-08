@@ -36,9 +36,7 @@ def test_http_transport_posts_without_following_redirects() -> None:
         return httpx.Response(202)
 
     transport = HttpxWebhookTransport(timeout_seconds=1.0)
-    transport._client = httpx.Client(
-        transport=httpx.MockTransport(handler), follow_redirects=False
-    )
+    transport._client = httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=False)
     try:
         status = transport.post("https://cliente.test/hook", {"X-Test": "1"}, b"{}")
     finally:

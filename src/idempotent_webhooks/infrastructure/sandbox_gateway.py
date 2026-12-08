@@ -48,11 +48,7 @@ class SandboxPaymentGateway:
     ) -> list[StatementEntry]:
         with self._lock:
             entries = list(self._statement.values())
-        return [
-            entry
-            for entry in entries
-            if period_start <= entry.occurred_at <= period_end
-        ]
+        return [entry for entry in entries if period_start <= entry.occurred_at <= period_end]
 
     def charge_count(self) -> int:
         with self._lock:

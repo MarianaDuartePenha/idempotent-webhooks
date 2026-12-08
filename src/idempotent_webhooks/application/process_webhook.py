@@ -81,9 +81,7 @@ class ProcessPaymentWebhook:
                 )
             except Exception:
                 self._store.release_event(event.event_id)
-                logger.exception(
-                    "falha no gateway, reserva liberada event_id=%s", event.event_id
-                )
+                logger.exception("falha no gateway, reserva liberada event_id=%s", event.event_id)
                 raise
             charged = True
 

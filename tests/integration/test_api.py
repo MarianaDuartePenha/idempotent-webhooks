@@ -129,9 +129,7 @@ def test_replay_is_idempotent_and_charges_once(
     assert gateway.charge_count() == 1
 
 
-def test_out_of_order_over_http_keeps_newest_state(
-    client: TestClient, clock: FakeClock
-) -> None:
+def test_out_of_order_over_http_keeps_newest_state(client: TestClient, clock: FakeClock) -> None:
     capture = make_event(EventType.CAPTURED, event_id="evt_cap", version=2)
     auth = make_event(EventType.AUTHORIZED, event_id="evt_auth", version=1)
 
@@ -153,8 +151,10 @@ def test_malformed_json_with_valid_signature_returns_400(
 
 
 def test_extra_field_is_rejected_by_schema(client: TestClient, clock: FakeClock) -> None:
-    body = b'{"event_id":"evt_1","event_type":"payment.captured","transaction_id":"tx_1",' \
+    body = (
+        b'{"event_id":"evt_1","event_type":"payment.captured","transaction_id":"tx_1",'
         b'"amount_cents":100,"occurred_at":"2026-01-15T12:00:00+00:00","version":1,"cpf":"123"}'
+    )
     response = client.post(
         "/webhooks/payments", content=body, headers=signed_headers(body, clock=clock)
     )
@@ -296,9 +296,7 @@ def test_admin_reconciliation_period_validation(client: TestClient) -> None:
     )
     assert inverted.status_code == 422
 
-    invalid = client.post(
-        "/admin/reconcile", params={"period_start": "ontem"}, headers=headers
-    )
+    invalid = client.post("/admin/reconcile", params={"period_start": "ontem"}, headers=headers)
     assert invalid.status_code == 422
 
     naive = client.post(
@@ -322,8 +320,7 @@ def test_admin_reconciliation_period_validation(client: TestClient) -> None:
 def test_admin_transaction_lookup(client: TestClient, clock: FakeClock) -> None:
     assert client.get("/admin/transactions/tx_001").status_code == 401
     assert (
-        client.get("/admin/transactions/tx_001", headers={"X-API-Key": "errada"}).status_code
-        == 403
+        client.get("/admin/transactions/tx_001", headers={"X-API-Key": "errada"}).status_code == 403
     )
     missing = client.get("/admin/transactions/tx_001", headers={"X-API-Key": ADMIN_KEY})
     assert missing.status_code == 404

@@ -70,9 +70,7 @@ class SQLiteEventStore:
 
     def release_event(self, event_id: str) -> None:
         with self._lock:
-            self._connection.execute(
-                "DELETE FROM processed_events WHERE event_id = ?", (event_id,)
-            )
+            self._connection.execute("DELETE FROM processed_events WHERE event_id = ?", (event_id,))
 
     def save_transaction(self, transaction: PaymentTransaction) -> None:
         with self._lock:

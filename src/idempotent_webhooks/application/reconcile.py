@@ -26,9 +26,7 @@ class ReconcilePayments:
         self._store = store
         self._gateway = gateway
 
-    def execute(
-        self, *, period_start: datetime, period_end: datetime
-    ) -> ReconciliationReport:
+    def execute(self, *, period_start: datetime, period_end: datetime) -> ReconciliationReport:
         local = {
             tx.transaction_id: tx
             for tx in self._store.list_transactions()

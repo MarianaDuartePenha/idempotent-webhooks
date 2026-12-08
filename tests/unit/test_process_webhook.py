@@ -76,9 +76,7 @@ def gateway() -> SandboxPaymentGateway:
 
 
 @pytest.fixture
-def use_case(
-    store: SQLiteEventStore, gateway: SandboxPaymentGateway
-) -> ProcessPaymentWebhook:
+def use_case(store: SQLiteEventStore, gateway: SandboxPaymentGateway) -> ProcessPaymentWebhook:
     return ProcessPaymentWebhook(store=store, gateway=gateway, clock=FakeClock())
 
 
